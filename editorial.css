@@ -32,8 +32,9 @@ main>.chapter:is(#problema,#embalagem,#comparacao,#formatos,#instagram,#fotograf
 .top #full{border-radius:4px;background:#183e31ed;color:#fff;box-shadow:none;border:1px solid #fff8;font-size:.78rem}
 .split{gap:clamp(2rem,5vw,5rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .split p:not(.eyebrow){margin-top:.9rem}
-.split figure img{max-height:460px}
-.split figcaption{font-size:.8rem;color:#677064;margin-top:.6rem}
+.split figure { text-align: center; }
+.split figure img { max-height: 460px; margin-inline: auto; }
+.split figcaption { font-size: .8rem; color: #677064; margin-top: .6rem; text-align: center; }
 .diagnosis .diagnosis-insight{border:0;padding:0}
 .diagnosis .sales-bars{margin:1.5rem 0;gap:.6rem}
 .sales-bars i{height:.65rem;border-radius:0}

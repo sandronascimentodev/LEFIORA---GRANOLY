@@ -624,8 +624,8 @@ main>#aceitacao {
 }
 
 .team-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.1rem;
   width: 100%;
   max-width: none;
   margin: 2rem 0 0

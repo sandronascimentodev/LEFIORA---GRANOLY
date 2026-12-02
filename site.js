@@ -164,7 +164,7 @@ if (campaignFilm && campaignJingle) {
   const bars = [...document.querySelectorAll('.waveform-bars i')];
   const fmt = value => Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2,'0');
   const update = () => {
-    const duration = Number.isFinite(campaignJingle.duration) ? campaignJingle.duration : 46.324;
+    const duration = Number.isFinite(campaignJingle.duration) ? campaignJingle.duration : 44.067;
     seek.max = duration;
     seek.value = campaignJingle.currentTime;
     const progress = campaignJingle.currentTime / duration;

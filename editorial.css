@@ -404,14 +404,13 @@ main>#embalagem,main>#aceitacao{padding-top:clamp(2rem,4vw,3.6rem);padding-botto
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  filter: blur(1.2px) contrast(1.03);
-  transform: scale(1.08);
+  transform: scale(1.05);
   transition: opacity 1.6s ease-in-out, transform 6.5s ease-out;
   will-change: opacity, transform;
 }
 .lefiora-slideshow .slide.is-active {
   opacity: 1;
-  transform: scale(1.03);
+  transform: scale(1);
 }
 .lefiora-scrim {
   position: absolute;

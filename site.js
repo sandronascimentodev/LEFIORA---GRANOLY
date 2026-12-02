@@ -24,39 +24,41 @@ for (const button of choices) {
 const pour = document.querySelector('#pour-video');
 const pourScene = document.querySelector('.pour-scene');
 const videoToggle = document.querySelector('#video-toggle');
-const initialVideoLabel = videoToggle.textContent;
-let revealTimer;
-let hasPlayed = false;
+if (pour && pourScene && videoToggle) {
+  const initialVideoLabel = videoToggle.textContent;
+  let revealTimer;
+  let hasPlayed = false;
 
-videoToggle.addEventListener('click', async () => {
-  clearTimeout(revealTimer);
-  if (!pour.paused) {
-    pour.pause();
-    return;
-  }
-  try { await pour.play(); }
-  catch { videoToggle.textContent = 'Tentar reproduzir'; }
-});
-pour.addEventListener('playing', () => {
-  hasPlayed = true;
-  pourScene.classList.add('is-playing');
-  videoToggle.textContent = 'Pausar vídeo';
-});
-pour.addEventListener('pause', () => {
-  videoToggle.textContent = hasPlayed ? 'Continuar vídeo' : initialVideoLabel;
-});
-
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const revealPour = new IntersectionObserver(([entry], observer) => {
+  videoToggle.addEventListener('click', async () => {
     clearTimeout(revealTimer);
-    if (hasPlayed) { observer.disconnect(); return; }
-    if (entry.intersectionRatio < .55) return;
-    revealTimer = setTimeout(() => {
-      observer.disconnect();
-      pour.play().catch(() => {});
-    }, 1150);
-  }, { threshold: .55 });
-  revealPour.observe(pourScene);
+    if (!pour.paused) {
+      pour.pause();
+      return;
+    }
+    try { await pour.play(); }
+    catch { videoToggle.textContent = 'Tentar reproduzir'; }
+  });
+  pour.addEventListener('playing', () => {
+    hasPlayed = true;
+    pourScene.classList.add('is-playing');
+    videoToggle.textContent = 'Pausar vídeo';
+  });
+  pour.addEventListener('pause', () => {
+    videoToggle.textContent = hasPlayed ? 'Continuar vídeo' : initialVideoLabel;
+  });
+
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealPour = new IntersectionObserver(([entry], observer) => {
+      clearTimeout(revealTimer);
+      if (hasPlayed) { observer.disconnect(); return; }
+      if (entry.intersectionRatio < .55) return;
+      revealTimer = setTimeout(() => {
+        observer.disconnect();
+        pour.play().catch(() => {});
+      }, 1150);
+    }, { threshold: .55 });
+    revealPour.observe(pourScene);
+  }
 }
 
 const full = document.querySelector('#full');

@@ -761,10 +761,10 @@ main>#embalagem,main>#aceitacao{padding-top:clamp(2rem,4vw,3.6rem);padding-botto
 /* Galeria Fotografia da Campanha com destaque para a embalagem branca (IMG_3401) */
 .real-gallery.featured-gallery {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 1.15rem;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 1.25rem;
   margin: 1.8rem 0 1.2rem;
-  align-items: stretch;
+  align-items: end;
 }
 .real-gallery.featured-gallery figure {
   display: flex;
@@ -773,20 +773,15 @@ main>#embalagem,main>#aceitacao{padding-top:clamp(2rem,4vw,3.6rem);padding-botto
 }
 .real-gallery.featured-gallery img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: .35rem;
 }
-.real-gallery.featured-gallery .featured-photo {
-  grid-row: span 2;
-}
 .real-gallery.featured-gallery .featured-photo img {
-  flex: 1 1 0;
-  height: 0;
-  min-height: 0;
-  aspect-ratio: auto;
-  object-fit: cover;
-  object-position: center;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #f5efe2;
   border: 2px solid #d6af69;
   box-shadow: 0 14px 36px rgba(24, 62, 49, .14);
 }
@@ -808,12 +803,35 @@ main>#embalagem,main>#aceitacao{padding-top:clamp(2rem,4vw,3.6rem);padding-botto
   }
   .real-gallery.featured-gallery .featured-photo {
     grid-column: 1 / -1;
-    grid-row: span 1;
   }
-  .real-gallery.featured-gallery .featured-photo img {
-    flex: none;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    max-height: 540px;
+}
+
+
+/* Revelação Granoly (trio.webp) na abertura do Rebranding */
+.hero.granoly-reveal .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  text-align: left;
+}
+.hero.granoly-reveal .hero-copy > * {
+  margin: 0 !important;
+}
+.hero.granoly-reveal .granoly-reveal-logo {
+  display: block;
+  position: static !important;
+  width: min(360px, 28vw) !important;
+  height: auto !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(90%) sepia(24%) saturate(580%) hue-rotate(352deg) brightness(102%) contrast(94%);
+}
+.hero.granoly-reveal .hero-slogan,
+.hero.granoly-reveal .hero-note {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .hero.granoly-reveal .granoly-reveal-logo {
+    width: min(290px, 76vw) !important;
   }
 }

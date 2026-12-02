@@ -2532,3 +2532,15 @@ main>#aceitacao {
     gap: .5rem;
   }
 }
+
+
+/* Métricas de vendas da Corrida (2 colunas alinhadas com race-details) */
+.race-metrics.race-sales {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .race-metrics.race-sales {
+    grid-template-columns: 1fr;
+  }
+}
